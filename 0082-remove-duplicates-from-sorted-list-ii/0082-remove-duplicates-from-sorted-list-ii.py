@@ -9,7 +9,7 @@ class Solution:
         dummy = ListNode 
         dummy.next = head
 
-        new_head = dummy
+        start = dummy
         cur = dummy.next
         while cur:
             dup = False
@@ -17,11 +17,11 @@ class Solution:
                 cur = cur.next
                 dup = True
             if not dup:
-                new_head.next = cur
-                new_head = cur
+                start.next = cur
+                start = cur
 
             cur = cur.next
-        if dup: new_head.next = None
+        if dup: start.next = None
         return dummy.next
 
 
